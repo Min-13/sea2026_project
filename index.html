@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Caffeine Around the World</title>
+    <meta name="description" content="Explore caffeinated drinks from every corner of the globe" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Lato:wght@300;400;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <!-- ── HEADER ─────────────────────────────────────────────── -->
+    <header class="main-header">
+      <div class="header-inner">
+        <p class="header-icon">☕</p>
+        <h1 class="title">Caffeine Around the World</h1>
+        <p class="subtitle">
+          From Ethiopian ceremony coffee to South Korean whipped clouds —<br />
+          discover how 20 countries wake up.
+        </p>
+      </div>
+    </header>
+
+    <main>
+      <!-- ── CONTROLS ──────────────────────────────────────────── -->
+      <section class="controls" aria-label="Filter and sort controls">
+        <div class="search-wrapper">
+          <span class="search-icon">🔍</span>
+          <input
+            type="text"
+            id="search-input"
+            placeholder="Search by drink, origin, or ingredient…"
+            aria-label="Search drinks"
+          />
+          <button class="clear-btn" id="clear-btn" aria-label="Clear search" style="display: none">
+            ✕
+          </button>
+        </div>
+
+        <div class="filters-row">
+          <div class="filter-group">
+            <label for="type-filter">Type</label>
+            <select id="type-filter">
+              <option value="all">All Types</option>
+              <option value="coffee">☕ Coffee</option>
+              <option value="tea">🍵 Tea</option>
+              <option value="traditional">🪴 Traditional</option>
+              <option value="energy">⚡ Energy</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <label for="temp-filter">Temperature</label>
+            <select id="temp-filter">
+              <option value="all">🔥❄️ All</option>
+              <option value="hot">🔥 Hot</option>
+              <option value="cold">🧊 Cold</option>
+              <option value="both">☀️❄️ Served Both Ways</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <label for="sort-select">Sort by</label>
+            <select id="sort-select">
+              <option value="name-asc">Name A–Z</option>
+              <option value="caffeine-desc">Caffeine: Most First</option>
+              <option value="caffeine-asc">Caffeine: Least First</option>
+              <option value="origin-asc">Origin A–Z</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── STATS ─────────────────────────────────────────────── -->
+      <section class="stats-bar" aria-label="Summary statistics">
+        <div class="stat-item">
+          <span class="stat-num" id="stat-total">0</span>
+          <span class="stat-label">Drinks</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-num" id="stat-countries">0</span>
+          <span class="stat-label">Origins</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-num" id="stat-max">0</span>
+          <span class="stat-label">Highest mg</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-num" id="stat-avg">0</span>
+          <span class="stat-label">Avg mg</span>
+        </div>
+      </section>
+
+      <!-- ── CARD GRID ──────────────────────────────────────────── -->
+      <div id="card-container"></div>
+
+      <div id="no-results" class="no-results" style="display: none">
+        <p>☕ No drinks found. Try adjusting your filters.</p>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <p>
+        Caffeine values are approximate averages per standard serving. Built for SEA Stage 2.
+      </p>
+    </footer>
+
+    <script src="scripts.js"></script>
+  </body>
+</html>
